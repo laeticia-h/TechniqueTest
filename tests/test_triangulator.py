@@ -69,9 +69,7 @@ def transform_to_bytes(nombres):
         octet2 = (nb // 65536) % 256
         octet3 = (nb // 16777216) % 256
 
-        nombre_bytes = bytes([octet0]) 
-        + bytes([octet1])
-        + bytes([octet2]) + bytes([octet3])
+        nombre_bytes = bytes([octet0]) + bytes([octet1])+ bytes([octet2]) + bytes([octet3])
         result = result + nombre_bytes
     return result
 
