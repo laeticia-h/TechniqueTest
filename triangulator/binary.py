@@ -1,5 +1,7 @@
 def decode_pointset(data):
     nb_points = int.from_bytes(data[0:4], "little")
+    if len(data) < 4 or len(data) != 4 + nb_points * 8:
+        raise ValueError("taille des données incorrecte")
 
     points = []
     for i in range(nb_points):
@@ -12,7 +14,9 @@ def decode_pointset(data):
             mantisse = bits % 2**23
 
             valeur = 0.0
-            if exposant != 0:
+            if exposant == 255:
+                valeur = float("nan")
+            elif exposant != 0:
                 valeur = (1 + mantisse / 2**23) * 2 ** (exposant - 127)
             if signe == 1:
                 valeur = -valeur
@@ -27,7 +31,9 @@ def encode_pointset(points):
     for point in points:
         for valeur in point:
             bits = 0
-            if valeur != 0:
+            if str(valeur) == "nan":
+                bits = 0x7fc00000
+            elif valeur != 0:
                 signe = 0
                 if valeur < 0:
                     signe = 1

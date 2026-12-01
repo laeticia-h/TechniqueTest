@@ -146,3 +146,17 @@ def test_decode_wrong_size():
     data = FLOATS + b"\x00\x00\x80\x3f"  
     with pytest.raises(ValueError):
         decode_pointset(data)
+
+def test_pas_de_triangle_trop_proche():
+    """Test qu'aucun triangle n'est trop proche dans le sens où on ne peut pas considérer qu'il y a un triangle"""
+    pts = [(0, 1), (1, 6), (3, 2), (6, 4)]
+    triangles = triangulation(pts)
+
+  
+    for a, b, c in triangles:
+        (xa, ya), (xb, yb), (xc, yc) = pts[a], pts[b], pts[c]
+        aire = abs((xb - xa) * (yc - ya) - (yb - ya) * (xc - xa)) / 2
+        cote1 = (xb - xa) ** 2 + (yb - ya) ** 2
+        cote2 = (xc - xb) ** 2 + (yc - yb) ** 2
+        cote3 = (xa - xc) ** 2 + (ya - yc) ** 2
+        assert aire / max(cote1, cote2, cote3) > 0.1

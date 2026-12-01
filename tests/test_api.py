@@ -33,16 +33,16 @@ def test_api_triangulation_invalid_uuid(client):
     """Test le cas d'un id invalide."""
     response =  client.get("/triangulation/invalid_uuid")
     assert response.status_code == 400
-    assert "code" in response.json()
-    assert "message" in response.json()
+    assert "code" in response.json
+    assert "message" in response.json
 
 # Test le cas d'une route non trouvée
 def test_api_triangulation_not_found(client):
     """Test le cas d'une route non trouvée."""
     response = client.get("/non_existent_endpoint")
     assert response.status_code == 404
-    assert "code" in response.json()
-    assert "message" in response.json()
+    assert "code" in response.json
+    assert "message" in response.json
 
 # Test le cas d'un pointset non trouvé par le PointSetManager
 def test_api_pointset_not_found(client):
@@ -52,8 +52,8 @@ def test_api_pointset_not_found(client):
 
     response = client.get(URL)
     assert response.status_code == 404
-    assert "code" in response.json()
-    assert "message" in response.json()
+    assert "code" in response.json
+    assert "message" in response.json
 
 # Test le cas de 3 points donne un triangle
 def test_api_triangulate(client):
@@ -95,12 +95,12 @@ def test_api_triangulate_invalid_input(client):
 def test_api_triangulate_not_a_number(client):
     """Test le cas d'une entrée avec un caractère (NotaNumber)."""
     manager.config["STATUS"] = 200
-    manager.config["DATA"] = encode_pointset([(0, 0), (1, 0), (1, 1), (0, 1), ('a', 2)])
+    manager.config["DATA"] = encode_pointset([(0, 0), (1, 0), (1, 1), (0, 1), (float("nan"), 2)])
  
     response = client.get(URL)
  
     assert response.status_code == 500
-    assert response.json()["code"] == "TRIANGULATION_FAILED"
+    assert response.json["code"] == "TRIANGULATION_FAILED"
 
 
 
@@ -117,7 +117,7 @@ def test_api_pointset_manager_no_response(client):
     assert "message" in response.json
 
 # Test PointSetManager avec une erreur de serveur
-def test_api_pointset_manager_server_error():
+def test_api_pointset_manager_server_error(client):
     """Test le cas d'une erreur de serveur du PointSetManager."""
     manager.config["STATUS"] = 500
     manager.config["DATA"] = b""

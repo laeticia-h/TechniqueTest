@@ -5,6 +5,16 @@ def orientation(a, b, c):
 
 
 def triangulation(points):
+    if not isinstance(points, list):
+        raise ValueError("points doit être une liste")
+    for point in points:
+        if len(point) != 2:
+            raise ValueError("un point doit avoir 2 coordonnées")
+        if not isinstance(point[0], (int, float)):
+            raise ValueError("x n'est pas un nombre")
+        if not isinstance(point[1], (int, float)):
+            raise ValueError("y n'est pas un nombre")
+
     if len(points) < 3:
         return []
 
@@ -21,8 +31,8 @@ def triangulation(points):
 
     resultat = []
     for triangle in triangles:
-        triangle.sort()
-        resultat.append((triangle[0], triangle[1], triangle[2]))
+            triangle.sort()
+            resultat.append((triangle[0], triangle[1], triangle[2]))
     return resultat
 
 
